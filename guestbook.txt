@@ -1,0 +1,30 @@
+# AARON LUDWIG A. ALTAR
+# CPE3A - CPE7
+
+# Import the datetime module to get the current date
+from datetime import datetime
+
+# File name where guest visits will be stored
+FILENAME = "guest_book.csv"
+
+# Start an infinite loop so the program keeps asking for names
+while True:
+    # Ask the user to enter their name
+    name = input("Enter your name (or type 'quit' to stop): ")
+
+    # Check if the user wants to exit the program
+    if name.lower() == "quit":
+        print("Guest book closed.")
+        break  # Exit the loop
+
+    # Get the current date in YYYY-MM-DD format
+    date_today = datetime.now().strftime("%Y-%m-%d")
+
+    # Print a greeting message on the screen
+    print(f"Hello, {name}! Welcome!")
+
+    # Open the CSV file in append mode
+    # 'a' means new entries will be added without deleting old data
+    with open(FILENAME, "a") as file:
+        # Write the date and name separated by a comma
+        file.write(f"{date_today},{name}\n")

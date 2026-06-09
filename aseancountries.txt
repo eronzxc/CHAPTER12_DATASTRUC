@@ -1,0 +1,37 @@
+# AARON LUDWIG A. ALTAR
+# CPE3A - CPE7
+
+# Import the csv module to work with CSV files
+import csv
+
+# Define the column headers for the CSV file
+fieldnames = ['country_name', 'capital', 'country_code']
+
+# Define the ASEAN country data
+rows = [
+    {'country_name': 'Brunei', 'capital': 'Bandar Seri Begawan', 'country_code': 'BN'},
+    {'country_name': 'Cambodia', 'capital': 'Phnom Penh', 'country_code': 'KH'},
+    {'country_name': 'Indonesia', 'capital': 'Jakarta', 'country_code': 'ID'},
+    {'country_name': 'Laos', 'capital': 'Vientiane', 'country_code': 'LA'},
+    {'country_name': 'Malaysia', 'capital': 'Kuala Lumpur', 'country_code': 'MY'},
+    {'country_name': 'Myanmar', 'capital': 'Naypyidaw', 'country_code': 'MM'},
+    {'country_name': 'Philippines', 'capital': 'Manila', 'country_code': 'PH'},
+    {'country_name': 'Singapore', 'capital': 'Singapore', 'country_code': 'SG'},
+    {'country_name': 'Thailand', 'capital': 'Bangkok', 'country_code': 'TH'},
+    {'country_name': 'Vietnam', 'capital': 'Hanoi', 'country_code': 'VN'},
+    {'country_name': 'Timor-Leste', 'capital': 'Dili', 'country_code': 'TL'}
+]
+
+# Open (or create) the CSV file in write mode
+with open('asean_countries.csv', 'w', encoding='utf-8', newline='') as file:
+    # Create a DictWriter object using the field names
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+    # Write the header row to the CSV file
+    writer.writeheader()
+
+    # Write all ASEAN country records to the CSV file
+    writer.writerows(rows)
+
+# Confirm that the file has been created successfully
+print("asean_countries.csv has been created successfully.")

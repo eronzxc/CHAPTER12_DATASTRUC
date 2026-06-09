@@ -1,0 +1,30 @@
+# AARON LUDWIG A. ALTAR
+# CPE3A - CPE7
+
+# Import the csv module to read CSV files
+import csv
+
+# File name created from the previous program
+FILENAME = "asean_countries.csv"
+
+# Display a title for clarity
+print("ASEAN Member Countries:\n")
+
+try:
+    # Open the CSV file in read mode
+    with open(FILENAME, "r", encoding="utf-8") as file:
+        # Create a DictReader object to read the CSV file
+        reader = csv.DictReader(file)
+
+        # Loop through each row in the CSV file
+        for row in reader:
+            # Display each country's information in a readable format
+            print(
+                f"Country: {row['country_name']} | "
+                f"Capital: {row['capital']} | "
+                f"Code: {row['country_code']}"
+            )
+
+except FileNotFoundError:
+    # Handle the error if the CSV file does not exist
+    print("Error: asean_countries.csv file not found.")
